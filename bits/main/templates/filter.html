@@ -1,0 +1,209 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BITS - Fee Management</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+
+    <h2>BITS COMPUTER INSTITUTE</h2>
+
+    <nav class="nav-links">
+        <a href="/">Admission</a>
+        <a href="/enquiry/">Enquiry</a>
+        <a href="/fees/">Fee Filter</a>
+    </nav>
+
+</header>
+
+
+<div class="container">
+
+    <!-- Page Heading -->
+    <h1 class="page-title">Fee Management</h1>
+
+    <p class="subtitle">
+        Search and manage student fee records.
+    </p>
+
+
+    <!-- Filter Section -->
+    <div class="filter-card">
+
+        <form method="get" class="filter-form">
+
+            <div class="form-group">
+                <label>Month</label>
+
+                <input
+                    type="number"
+                    name="month"
+                    placeholder="Enter Month"
+                    min="1"
+                    max="12"
+                    value="{{ request.GET.month }}"
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label>Year</label>
+
+                <input
+                    type="number"
+                    name="year"
+                    placeholder="Enter Year"
+                    value="{{ request.GET.year }}"
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label>Course</label>
+
+                <select name="course">
+
+                    <option value="">All Courses</option>
+
+                    <option value="ADCA"
+                    {% if request.GET.course == "ADCA" %}selected{% endif %}>
+                        ADCA
+                    </option>
+
+                    <option value="DCA"
+                    {% if request.GET.course == "DCA" %}selected{% endif %}>
+                        DCA
+                    </option>
+
+                    <option value="TALLY"
+                    {% if request.GET.course == "TALLY" %}selected{% endif %}>
+                        TALLY
+                    </option>
+
+                </select>
+            </div>
+
+
+            <button type="submit" class="btn">
+                Apply Filter
+            </button>
+
+            <a href="/fees/" class="btn btn-reset">
+                Reset
+            </a>
+
+        </form>
+
+    </div>
+
+
+    <!-- Student Fee Table -->
+    <div class="table-card">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Course</th>
+                    <th>Total Fees</th>
+                    <th>Paid Fees</th>
+                    <th>Remaining Fees</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+                {% for s in data %}
+
+                <tr>
+
+                    <td>{{ s.name }}</td>
+
+                    <td>{{ s.course }}</td>
+
+                    <td>₹{{ s.total_fees }}</td>
+
+                    <td>₹{{ s.paid_fees }}</td>
+
+                    <td>₹{{ s.remaining_fees }}</td>
+
+
+                    <td>
+
+                        {% if s.fee_status == "Full Paid" %}
+
+                            <span class="status full">
+                                Full Paid
+                            </span>
+
+                        {% elif s.fee_status == "Half Paid" %}
+
+                            <span class="status half">
+                                Half Paid
+                            </span>
+
+                        {% elif s.fee_status == "Pending" %}
+
+                            <span class="status pending">
+                                Pending
+                            </span>
+
+                        {% else %}
+
+                            <span class="status enquiry">
+                                Enquiry
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>{{ s.date|date:"d M Y" }}</td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7" style="text-align:center; padding:30px;">
+                        No student records found!
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- Footer -->
+<footer class="footer">
+
+    © 2026 BITS Computer Institute |
+    Student Management System
+
+</footer>
+
+</body>
+</html>

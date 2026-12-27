@@ -1,0 +1,267 @@
+/* ===== GLOBAL DESIGN ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6fb;
+    color: #263247;
+}
+
+/* ===== NAVBAR ===== */
+
+.navbar {
+    background: linear-gradient(100deg, #172554, #4338ca);
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.navbar h2 {
+    font-size: 23px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #c7d2fe;
+}
+
+/* ===== MAIN CONTAINER ===== */
+
+.container {
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.page-title {
+    font-size: 28px;
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+/* ===== FORM CARD ===== */
+
+.form-card {
+    background: white;
+    max-width: 650px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+    border: 1px solid #e8eaf2;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d5dbea;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    background: #fff;
+    color: #334155;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+}
+
+/* ===== BUTTONS ===== */
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(100deg, #4338ca, #6366f1);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(67,56,202,0.25);
+}
+
+.btn-reset {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+/* ===== FILTER CARD ===== */
+
+.filter-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.filter-form {
+    display: flex;
+    align-items: end;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.filter-form .form-group {
+    margin: 0;
+    flex: 1;
+    min-width: 120px;
+}
+
+.filter-form input,
+.filter-form select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d5dbea;
+    border-radius: 7px;
+}
+
+/* ===== TABLE ===== */
+
+.table-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    overflow-x: auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th {
+    background: #eef2ff;
+    color: #3730a3;
+    padding: 15px;
+    text-align: left;
+    font-size: 14px;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 14px;
+}
+
+tr:hover td {
+    background: #f8faff;
+}
+
+/* ===== STATUS ===== */
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.full {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.half {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.pending {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.enquiry {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+/* ===== FOOTER ===== */
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media(max-width: 600px) {
+    .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .page-title {
+        font-size: 23px;
+    }
+
+    .filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-form .form-group {
+        width: 100%;
+    }
+}

@@ -1,0 +1,62 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BITS - Enquiry Form</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <h2>BITS COMPUTER INSTITUTE</h2>
+    <nav class="nav-links">
+        <a href="/">Admission</a>
+        <a href="/enquiry/">Enquiry</a>
+        <a href="/fees/">Fee Filter</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h1 class="page-title">Student Enquiry</h1>
+    <p class="subtitle">Interested students can submit their course enquiries here.</p>
+
+    <div class="form-card">
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Student Name</label>
+                <input type="text" name="name"
+                       placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="tel" name="mobile"
+                       placeholder="Enter mobile number"
+                       pattern="[0-9]{10}" maxlength="10">
+            </div>
+
+            <div class="form-group">
+                <label>Interested Course</label>
+                <select name="course" required>
+                    <option value="ADCA">ADCA</option>
+                    <option value="DCA">DCA</option>
+                    <option value="TALLY">TALLY</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn">
+                Submit Enquiry
+            </button>
+        </form>
+    </div>
+</div>
+
+<footer class="footer">
+    © 2026 BITS Computer Institute | Student Management System
+</footer>
+
+</body>
+</html>
